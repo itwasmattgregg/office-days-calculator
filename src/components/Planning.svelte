@@ -286,6 +286,7 @@
     padding: 20px;
     border-radius: 12px;
     margin-bottom: 20px;
+    color: #333;
   }
 
   .planning-section h3 {
@@ -293,10 +294,15 @@
     margin-bottom: 15px;
   }
 
+  .planning-section p {
+    color: #333;
+  }
+
   .planning-section label {
     display: block;
     margin-bottom: 5px;
     margin-top: 10px;
+    color: #333;
   }
 
   .planning-section select,
@@ -311,6 +317,7 @@
     padding: 15px;
     background: white;
     border-radius: 8px;
+    color: #333;
   }
 
   .results ul {
@@ -320,10 +327,33 @@
 
   .results li {
     margin: 5px 0;
+    color: #333;
+  }
+
+  .results p {
+    color: #333;
+  }
+
+  .results h4 {
+    color: #333;
   }
 
   .suggested-schedule {
     margin-top: 20px;
+    color: #333;
+  }
+
+  .suggested-schedule h4,
+  .suggested-schedule h5 {
+    color: #333;
+  }
+
+  .suggested-schedule p {
+    color: #333;
+  }
+
+  .suggested-schedule ul {
+    color: #333;
   }
 
   .schedule-item {
@@ -333,5 +363,6 @@
     margin-bottom: 10px;
     border-left: 4px solid #667eea;
     list-style: none;
+    color: #333;
   }
 </style>

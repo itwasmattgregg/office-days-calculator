@@ -60,24 +60,83 @@
     };
     
     if (policyType === 'or') {
+      const freq1 = Number(option1Freq);
+      const freq2 = Number(option2Freq);
+      
+      if (isNaN(freq1) || freq1 < 1 || !Number.isInteger(freq1)) {
+        alert('Option 1 frequency must be a valid whole number greater than 0');
+        return;
+      }
+      if (isNaN(freq2) || freq2 < 1 || !Number.isInteger(freq2)) {
+        alert('Option 2 frequency must be a valid whole number greater than 0');
+        return;
+      }
+      
       newPolicy.option1 = { 
-        frequency: parseInt(option1Freq) || 2, 
+        frequency: freq1, 
         period: option1Period 
       };
       newPolicy.option2 = { 
-        frequency: parseInt(option2Freq) || 2, 
+        frequency: freq2, 
         period: option2Period 
       };
     } else if (policyType === 'range') {
-      newPolicy.minFrequency = parseInt(minFrequency) || 2;
-      newPolicy.maxFrequency = parseInt(maxFrequency) || 5;
+      const minFreq = Number(minFrequency);
+      const maxFreq = Number(maxFrequency);
+      
+      if (isNaN(minFreq) || minFreq < 1 || !Number.isInteger(minFreq)) {
+        alert('Minimum frequency must be a valid whole number greater than 0');
+        return;
+      }
+      if (isNaN(maxFreq) || maxFreq < 1 || !Number.isInteger(maxFreq)) {
+        alert('Maximum frequency must be a valid whole number greater than 0');
+        return;
+      }
+      if (minFreq > maxFreq) {
+        alert('Minimum frequency cannot be greater than maximum frequency');
+        return;
+      }
+      
+      newPolicy.minFrequency = minFreq;
+      newPolicy.maxFrequency = maxFreq;
       newPolicy.period = period;
     } else {
-      newPolicy.frequency = parseInt(frequency) || 2;
+      const freq = Number(frequency);
+      
+      if (isNaN(freq) || freq < 1 || !Number.isInteger(freq)) {
+        alert('Frequency must be a valid whole number greater than 0');
+        return;
+      }
+      
+      newPolicy.frequency = freq;
       newPolicy.period = period;
     }
     
-    console.log('Saving policy:', newPolicy);
+    // Final validation before dispatching
+    if (!newPolicy.name || newPolicy.name.trim() === '') {
+      alert('Policy name cannot be empty');
+      return;
+    }
+    
+    // Validate that required fields are present based on type
+    if (newPolicy.type === 'or') {
+      if (!newPolicy.option1 || !newPolicy.option2) {
+        alert('Both options must be specified for OR policy');
+        return;
+      }
+    } else if (newPolicy.type === 'range') {
+      if (newPolicy.minFrequency === undefined || newPolicy.maxFrequency === undefined) {
+        alert('Both minimum and maximum frequencies must be specified');
+        return;
+      }
+    } else {
+      if (newPolicy.frequency === undefined) {
+        alert('Frequency must be specified');
+        return;
+      }
+    }
+    
+    console.log('Dispatching policy save event:', JSON.stringify(newPolicy, null, 2));
     dispatch('save', newPolicy);
   }
 </script>
@@ -102,7 +161,7 @@
 
       {#if policyType === 'or'}
         <label>Option 1 - Frequency:</label>
-        <input type="number" bind:value={option1Freq} min="1" />
+        <input type="number" bind:value={option1Freq} min="1" required />
         
         <label>Option 1 - Period:</label>
         <select bind:value={option1Period}>
@@ -115,7 +174,7 @@
         <label>OR</label>
         
         <label>Option 2 - Frequency:</label>
-        <input type="number" bind:value={option2Freq} min="1" />
+        <input type="number" bind:value={option2Freq} min="1" required />
         
         <label>Option 2 - Period:</label>
         <select bind:value={option2Period}>
@@ -126,10 +185,10 @@
         </select>
       {:else if policyType === 'range'}
         <label>Minimum Frequency:</label>
-        <input type="number" bind:value={minFrequency} min="1" />
+        <input type="number" bind:value={minFrequency} min="1" required />
         
         <label>Maximum Frequency:</label>
-        <input type="number" bind:value={maxFrequency} min="1" />
+        <input type="number" bind:value={maxFrequency} min="1" required />
         
         <label>Time Period:</label>
         <select bind:value={period}>
@@ -140,7 +199,7 @@
         </select>
       {:else}
         <label>Frequency:</label>
-        <input type="number" bind:value={frequency} min="1" />
+        <input type="number" bind:value={frequency} min="1" required />
         
         <label>Time Period:</label>
         <select bind:value={period}>

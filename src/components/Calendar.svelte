@@ -68,7 +68,13 @@
     return days;
   }
   
-  $: calendarDays = getCalendarDays();
+  let calendarDays = [];
+  
+  $: {
+    // Ensure reactivity to both currentDate and calendar store
+    const _ = $calendar; // Access calendar store to track changes
+    calendarDays = getCalendarDays();
+  }
 </script>
 
 <h2>Office Days Calendar</h2>
@@ -175,6 +181,7 @@
     cursor: pointer;
     transition: all 0.2s;
     padding: 5px;
+    color: #333;
   }
 
   .calendar-day:hover {
@@ -184,6 +191,7 @@
 
   .calendar-day.other-month {
     opacity: 0.3;
+    color: #333;
   }
 
   .calendar-day.office {
@@ -207,11 +215,13 @@
   .calendar-day-number {
     font-weight: 600;
     font-size: 0.9em;
+    color: inherit;
   }
 
   .calendar-day-name {
     font-size: 0.7em;
     font-weight: normal;
     margin-top: 2px;
+    color: inherit;
   }
 </style>
